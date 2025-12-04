@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUME BEAUTY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <img src="img/LOGO.png" alt="" width="150px">
+
+        <div class="search-box">
+        <input type="text" placeholder="O que você procura hoje?">
+        <button><img src="img/lupa.png" alt="" width="10px"></button>
+      </div>
+
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="quem-somos.html">Quem somos</a>
+            <a href="#">Contato</a>
+            <a href="#" class="icone-carrinho-container" id="abrirCarrinho">
+                <img src="img/carrinho.png" alt="" width="45px">
+                <span class="contador-carrinho" id="contadorCarrinho" style="display: none;">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- MODAL DO CARRINHO -->
+    <div id="modalCarrinho" class="modal-carrinho">
+        <div class="modal-conteudo">
+            <div class="modal-header">
+                <h2>🛒 Meu Carrinho</h2>
+                <span class="fechar" id="fecharCarrinho">&times;</span>
+            </div>
+            <div id="itensCarrinho">
+                <div class="carrinho-vazio">
+                    <p>Seu carrinho está vazio</p>
+                    <p>Adicione produtos para começar suas compras!</p>
+                </div>
+            </div>
+            <div id="carrinhoTotal" style="display: none;">
+                <div class="carrinho-total">
+                    <h3>Total: <span class="valor-total" id="valorTotal">R$ 0,00</span></h3>
+                    <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER -->
+    <section class="banner">
+        <button class="arrow left">❮</button>
+
+        <div class="banner-text">
+            <h1>Sua beleza,</h1>
+            <h1 class="second-line">sua essência</h1>
+            <button class="btn-saiba">SAIBA MAIS</button>
+        </div>
+
+        <div class="banner-images">
+            <img src="img/fr.png" alt="">
+            <img src="img/Untitled design.png" alt="">
+        </div>
+
+        <button class="arrow right">❯</button>
+    </section>
+
+    <!-- PROMOÇÕES -->
+    <section class="area-produtos">
+        <h2>Promoções</h2>
+
+        <div class="produtos">
+
+            <div class="produto">
+                <img src="img/Batom.png" width="60">
+                <p>Batom Líquido Matte Rosa Charmoso</p>
+                <p class="preco">R$15,30</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Batom Líquido Matte Rosa Charmoso', 15.30, 'img/Batom.png')">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="produto">
+                <img src="img/Blush s.png" width="80">
+                <p>Blush Stick Cremoso</p>
+                <p class="preco">R$20,30</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Blush Stick Cremoso', 20.30, 'img/Blush s.png')">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="produto">
+                <img src="img/lip.png" width="70">
+                <p>Lip Gloss Brilho Intenso</p>
+                <p class="preco">R$32,00</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Lip Gloss Brilho Intenso', 32.00, 'img/lip.png')">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="produto">
+              <br><br>
+                <img src="img/paleta.png" width="180">
+                <p>Paleta Multifuncional Glamour</p>
+                <p class="preco">R$97,90</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Paleta Multifuncional Glamour', 97.90, 'img/paleta.png')">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="produto">
+                <img src="img/rimel.png" width="60">
+                <p>Rímel Volumizador</p>
+                <p class="preco">R$39,90</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Rímel Volumizador', 39.90, 'img/rimel.png')">Adicionar ao Carrinho</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MAIS VENDIDOS -->
+    <section class="area-vendidos">
+        <h2>Mais Vendidos</h2>
+
+        <div class="vendidos">
+
+            <div class="vendido">
+              <br><br>
+                <img src="img/Blush.png" width="120">
+                <p>Blush Cremoso Pétala</p>
+                <p class="preco">R$36,50</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Blush Cremoso Pétala', 36.50, 'img/Blush.png')">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="vendido">
+                <img src="img/contorno.png" width="90">
+                <p>Contorno Stick Efeito Natural</p>
+                <p class="preco">R$43,60</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Contorno Stick Efeito Natural', 43.60, 'img/contorno.png')">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="vendido">
+              <br>
+                <img src="img/necessaire.png" width="140">
+                <p>Nécessaire Rosa Lume Beauty</p>
+                <p class="preco">R$35,90</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Nécessaire Rosa Lume Beauty', 35.90, 'img/necessaire.png')">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="vendido">
+                <img src="img/primer.png" width="45">
+                <p>Primer Hidratante Glow</p>
+                <p class="preco">R$41,35</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Primer Hidratante Glow', 41.35, 'img/primer.png')">Adicionar ao Carrinho</button>
+            </div>
+
+            <div class="vendido">
+              <br><br><br>
+                <img src="img/sombra.png" width="180">
+                <p>Paleta Cores do Céu</p>
+                <p class="preco">R$66,05</p>
+                <button class="btn-adicionar" onclick="adicionarAoCarrinho('Paleta Cores do Céu', 66.05, 'img/sombra.png')">Adicionar ao Carrinho</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+    <div class="links">
+      <div>
+        <h3>Ajuda</h3>
+        <ul>
+          <li>Perguntas frequentes</li>
+          <li>Métodos de pagamento</li>
+          <li>Contate-nos</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lojas</h3>
+        <ul>
+          <li>Condições de entrega</li>
+          <li>Devolver um produto</li>
+          <li>Autenticidade das avaliações</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sobre a Lume Beauty </h3>
+        <ul>
+          <li>Carreiras</li>
+          <li>Nossos compromissos</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Notícias</h3>
+        <ul>
+          <li>Ideias para presentes</li>
+          <li>Cartões de presente</li>
+        </ul>
+      </div>
+      <div>
+    </div>
+
+    <div class="redes">
+      <h3>Siga-nos</h3>
+      <div class="icons">
+        <div class="icon">📷</div>
+        <div class="icon">🎵</div>
+        <div class="icon">🐦</div>
+        <div class="icon">👍</div>
+        <div class="icon">▶️</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script do Carrinho -->
+  <script src="carrinho.js"></script>
+
+</body>
+</html>
